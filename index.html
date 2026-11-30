@@ -344,7 +344,7 @@ KIT.iniciar();
   const im = (id) => document.getElementById(id);
   function tamanho() {
     const r = heroi.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
-    W = r.width; H = r.height; cel = W < 760 || W / H < 0.9;
+    W = r.width || innerWidth; H = r.height || innerHeight; if (!(W > 10 && H > 10)) return false; cel = W < 760 || W / H < 0.9;
     cv.width = camada.width = Math.round(W * dpr); cv.height = camada.height = Math.round(H * dpr);
     GW = Math.min(240, Math.round(W / 6)); GH = Math.round(GW * H / W);
     campo = new Float32Array(GW * GH); ruido = new Float32Array(GW * GH);
@@ -352,7 +352,9 @@ KIT.iniciar();
       const u = x / GW * 9, v = y / GH * 9 * H / W;
       ruido[y * GW + x] = (Math.sin(u * 1.7 + Math.sin(v * 2.3)) + Math.sin(v * 1.9 - u * .7) + Math.sin((u + v) * 3.1) * .5) / 2.5;
     }
-    mask.width = GW; mask.height = GH; mimg = mctx.createImageData(GW, GH);
+    GW = Math.max(8, GW | 0); GH = Math.max(8, GH | 0);
+    if (campo.length !== GW * GH) { campo = new Float32Array(GW * GH); ruido = new Float32Array(GW * GH); }
+    mask.width = GW; mask.height = GH; mimg = mctx.createImageData(GW, GH); return true;
   }
   function carimbo(px, py, r, f) {
     const gx = px / W * GW, gy = py / H * GH, gr = r / W * GW, g2 = gr * gr * 2;
@@ -434,9 +436,10 @@ KIT.iniciar();
   document.getElementById("prox").onclick = () => ir(atual + 1);
   // troca sozinha a cada 9 s se ninguém mexer
   setInterval(() => { if (auto && !document.hidden && !reduz) ir(atual + 1); }, 9000);
-  addEventListener("resize", () => { tamanho(); if (reduz) desenhaParado(); });
+  addEventListener("resize", () => { if (tamanho() && reduz) desenhaParado(); });
   function desenhaParado() { for (let i = 0; i < 50; i++) { const a = i / 50 * Math.PI * 2; carimbo(W * (.62 + .22 * Math.cos(a)), H * (.42 + .26 * Math.sin(a * 2)), W * .12, .6); } requestAnimationFrame(quadro); }
-  const comecar = () => { tamanho(); if (reduz) desenhaParado(); else requestAnimationFrame(quadro); };
+  // espera a tela ter tamanho (aba escondida ou pré-visualização começa com 0)
+  const comecar = () => { if (!tamanho()) return requestAnimationFrame(comecar); if (reduz) desenhaParado(); else requestAnimationFrame(quadro); };
   if (document.readyState === "complete") comecar(); else addEventListener("load", comecar);
 })();
 
