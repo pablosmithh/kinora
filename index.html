@@ -97,26 +97,15 @@ p{margin:0}
 .sem3d .cap{position:relative;opacity:1;left:auto;bottom:auto;max-width:none;padding:0 var(--g)}
 .sem3d .trilha,.sem3d .dica,.sem3d .etiqueta,.sem3d canvas{display:none}
 
-/* ===== NOME: KINORA em letras com volume que olham o mouse ===== */
-@property --brilho{syntax:"<percentage>";inherits:true;initial-value:-30%}
-.nome{position:absolute;z-index:2;left:0;right:0;top:clamp(92px,12.5vh,150px);display:flex;justify-content:center;pointer-events:none;perspective:1100px;perspective-origin:50% 40%;--fs:200px;--prof:calc(var(--fs) * .016);animation:brilho 7s 1.9s infinite}
-@keyframes brilho{0%{--brilho:-30%}24%{--brilho:130%}100%{--brilho:130%}}
-.nome .pal{position:relative;display:flex;font:800 var(--fs)/.82 var(--d);letter-spacing:-.03em;transform-style:preserve-3d;white-space:nowrap}
-.nome .l{position:relative;display:block;transform-style:preserve-3d;will-change:transform}
-.nome .sobe{position:relative;display:block;transform-style:preserve-3d;transform-origin:50% 90%;animation:sobe 1.4s var(--e) backwards;animation-delay:calc(.25s + var(--i) * .075s)}
-@keyframes sobe{0%{opacity:0;transform:translateY(.3em) rotateX(-78deg);filter:blur(18px)}55%{filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
-.nome .cam{position:absolute;left:0;top:0;color:var(--c);transform:translateZ(calc(var(--k) * var(--prof) * -1))}
-.nome .face{position:relative;display:block;color:transparent;background:linear-gradient(100deg,#cfcac0 0%,#f2efe8 calc(var(--brilho) - 16%),#fff var(--brilho),#f2efe8 calc(var(--brilho) + 16%),#c9c4ba 100%);background-size:var(--ww,100%) 100%;background-position:calc(var(--ox,0px) * -1) 0;-webkit-background-clip:text;background-clip:text}
-.nome .olho{position:absolute;left:var(--ol,50%);top:var(--ot,50%);width:.15em;height:.15em;margin:-.075em 0 0 -.075em;border-radius:50%;background:var(--rec);transform:translateZ(2px);animation:rec 2.4s infinite}
-.nome .risco{position:absolute;left:50%;top:50%;width:min(96vw,1700px);height:2px;margin:-1px 0 0 calc(min(96vw,1700px) / -2);background:linear-gradient(90deg,transparent,rgba(255,59,47,.0) 8%,rgba(255,90,70,.9) 40%,#fff 50%,rgba(255,90,70,.9) 60%,rgba(255,59,47,0) 92%,transparent);box-shadow:0 0 22px 4px rgba(255,59,47,.45);transform:scaleX(0);opacity:0;animation:risco 1.6s .05s var(--e) both}
-@keyframes risco{0%{transform:scaleX(0);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.3);opacity:0}}
-.sem3d .nome{position:relative;top:auto;padding:0 var(--g)}
-.feixe{position:absolute;z-index:1;inset:0;pointer-events:none}
-.feixe::before,.feixe::after{content:"";position:absolute;inset:0}
-.feixe::before{background:conic-gradient(from 100deg at -10% -24%,transparent 0deg,rgba(255,232,206,.07) 7deg,rgba(255,242,226,.2) 14deg,rgba(255,232,206,.07) 21deg,transparent 29deg);filter:blur(16px);animation:feixe 6s ease-in-out infinite alternate}
-.feixe::after{background:radial-gradient(ellipse 46% 20% at 52% 22%,rgba(255,236,214,.13),transparent 70%)}
-@keyframes feixe{from{opacity:.7}to{opacity:1}}
-@media (max-width:640px){.feixe::before{background:conic-gradient(from 126deg at -28% -8%,transparent 0deg,rgba(255,232,206,.07) 7deg,rgba(255,242,226,.2) 12deg,rgba(255,232,206,.07) 17deg,transparent 24deg)}.feixe::after{background:radial-gradient(ellipse 60% 12% at 50% 27%,rgba(255,236,214,.14),transparent 70%)}}
+/* ===== NOME: KINORA é uma janela para os nossos sites ===== */
+.nome{position:absolute;z-index:2;left:0;right:0;top:clamp(86px,11.5vh,140px);pointer-events:none;transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform,opacity}
+.palco .nome canvas{position:relative;inset:auto;display:block;width:100%;height:var(--h,220px)}
+.nome .dentro{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:10px var(--g) 0;font:500 14px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
+.nome .dentro b{color:var(--paper);font-weight:500}
+.nome .dentro i{width:28px;height:1px;background:var(--rec)}
+.nome .risco{position:absolute;left:50%;top:calc(var(--h,220px) / 2);width:min(96vw,1700px);height:2px;margin:-1px 0 0 calc(min(96vw,1700px) / -2);background:linear-gradient(90deg,transparent,rgba(255,90,70,.9) 40%,#fff 50%,rgba(255,90,70,.9) 60%,transparent);box-shadow:0 0 22px 4px rgba(255,59,47,.45);transform:scaleX(0);opacity:0;animation:risco 1.4s .05s var(--e) both}
+@keyframes risco{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.sem3d .nome{position:relative;top:auto}
 
 /* seções */
 section{position:relative}
@@ -245,7 +234,8 @@ section{position:relative}
   .trilha button i{width:18px}
   .trilha button.on i{width:34px}
   .dica{display:none}
-  .nome{top:clamp(140px,23svh,230px)}
+  .nome{top:clamp(140px,22svh,220px)}
+  .nome .dentro{justify-content:center}
   .passos ol{grid-template-columns:1fr}
   .inclui2 ol{grid-template-columns:1fr}
   .papel h2{font-size:clamp(28px,8.2vw,44px)}
@@ -259,9 +249,8 @@ section{position:relative}
   .obras .abre{width:84vw}
 }
 @media (prefers-reduced-motion:reduce){
-  .rec,.palco .grao,.dica .rato::after,.nome,.nome .sobe,.nome .olho{animation:none}
+  .rec,.palco .grao,.dica .rato::after{animation:none}
   .nome .risco{display:none}
-  .feixe::before{animation:none}
   .nav-web .janela img{transition:none}
 }
 </style>
@@ -283,8 +272,7 @@ section{position:relative}
     <canvas id="cena" aria-label="Ao rolar, milhares de partículas 3D formam um site, um celular com um comercial e uma forma de motion"></canvas>
     <div class="vinheta" aria-hidden="true"></div>
     <div class="grao" aria-hidden="true"></div>
-    <div class="feixe" id="feixe" aria-hidden="true"></div>
-    <div class="nome" id="nome" aria-hidden="true"><span class="risco"></span><div class="pal">KINORA</div></div>
+    <div class="nome" id="nome" aria-hidden="true"><span class="risco"></span><canvas id="nomeCv"></canvas><p class="dentro"><i></i>Dentro do nome: <b id="nomeSite">Maison Arc</b></p></div>
 
     <div class="cap cap0" data-c="0">
       <p class="cx"><span class="rec" aria-hidden="true"></span>Estúdio de sites e vídeo</p>
@@ -328,6 +316,10 @@ section{position:relative}
       <img class="tx" src="img2/t-brasalenta.webp" alt="" data-nome="Brasa Lenta" data-tipo="modelo">
       <img class="tx" src="img2/t-glanzwerk.webp" alt="" data-nome="Glanzwerk" data-tipo="modelo">
       <img class="tx" src="img2/t-bergsirup.webp" alt="" data-nome="Bergsirup" data-tipo="modelo">
+      <img class="nx" src="img2/n-pigmento.webp" alt="" data-y=".5" data-nome="Maison Arc">
+      <img class="nx" src="img2/n-fogo.webp" alt="" data-y=".32" data-nome="Brasa Lenta">
+      <img class="nx" src="img2/n-luz.webp" alt="" data-y=".08" data-nome="Glanzwerk">
+      <img class="nx" src="img2/n-atelier.webp" alt="" data-y=".42" data-nome="Maison Arc">
       <video id="vtx" muted loop playsinline preload="auto" src="vid/orva.mp4"></video>
     </div>
   </div>
@@ -471,18 +463,6 @@ KIT.iniciar();
     for (let k = 0; k < n; k++) { const j = (rnd() * v | 0) * 3; out[k * 3] = p[j] * esc + (rnd() - .5) * .03; out[k * 3 + 1] = p[j + 1] * esc + (rnd() - .5) * .03; out[k * 3 + 2] = p[j + 2] * esc + (rnd() - .5) * .03; }
     g.dispose(); L.noC = [cx, cy]; return out;
   }
-  function amostraFeixe(n) { // poeira dentro de um feixe de projetor que vem do alto, à esquerda, até o nome
-    const out = new Float32Array(n * 3), cel = VW < VH;
-    const A = new THREE.Vector3(-VW * (cel ? .62 : .6), VH * .78, -3), T = new THREE.Vector3(VW * (cel ? .2 : .14), VH * (cel ? .08 : .17), 0);
-    const d = T.clone().sub(A), L = d.length() * 1.35; d.normalize();
-    const u = new THREE.Vector3(-d.y, d.x, 0).normalize(), w = new THREE.Vector3(0, 0, 1);
-    for (let k = 0; k < n; k++) {
-      const t = Math.pow(rnd(), .55), r = t * L * (cel ? .26 : .2) * Math.sqrt(rnd()), a = rnd() * Math.PI * 2;
-      const p = A.clone().addScaledVector(d, t * L).addScaledVector(u, Math.cos(a) * r).addScaledVector(w, Math.sin(a) * r * .8);
-      out[k * 3] = p.x; out[k * 3 + 1] = p.y; out[k * 3 + 2] = p.z;
-    }
-    return out;
-  }
   function amostraPoeira(n) {
     const out = new Float32Array(n * 3);
     for (let k = 0; k < n; k++) { const a = rnd() * Math.PI * 2, b = Math.acos(2 * rnd() - 1), r = 6 + rnd() * 10; out[k * 3] = r * Math.sin(b) * Math.cos(a); out[k * 3 + 1] = r * Math.sin(b) * Math.sin(a) * .7; out[k * 3 + 2] = r * Math.cos(b) - 4; }
@@ -519,7 +499,7 @@ KIT.iniciar();
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = (1.3 + aR.y * 1.8 + k * 2.) * uPx * (10. / -mv.z);
-        vA = (.55 + .45 * aR.y) * (.3 + .7 * smoothstep(0., .9, uM)); vRec = step(.93, aR.x) + k * .6;
+        vA = (.55 + .45 * aR.y) * (.18 + .82 * smoothstep(0., .9, uM)); vRec = step(.93, aR.x) + k * .6;
       }`,
     fragmentShader: `
       varying float vA; varying float vRec;
@@ -577,7 +557,7 @@ KIT.iniciar();
       geo.setAttribute("aR", new THREE.BufferAttribute(aR, 2));
       if (!pts) { pts = new THREE.Points(geo, mat); pts.frustumCulled = false; grupo.add(pts); } else pts.geometry = geo;
     }
-    geo.setAttribute("a0", new THREE.BufferAttribute(amostraFeixe(N), 3));
+    geo.setAttribute("a0", new THREE.BufferAttribute(amostraPoeira(N), 3));
     geo.setAttribute("a1", new THREE.BufferAttribute(amostraMoldura(bw, bh, bx, by, N, bw * .025, bh * .055), 3));
     geo.setAttribute("a2", new THREE.BufferAttribute(amostraMoldura(pw, ph, px, py, N, pw * .14, 0), 3));
     geo.setAttribute("a3", new THREE.BufferAttribute(amostraNo(N, nx, ny, ne), 3));
@@ -658,60 +638,79 @@ KIT.iniciar();
   (document.fonts && document.fonts.load ? document.fonts.load('800 100px "Syne"').catch(() => {}) : Promise.resolve()).then(() => { if (document.readyState === "complete") comecar(); else addEventListener("load", comecar); });
 })();
 
-/* ===== NOME: KINORA com volume; as letras levantam, olham o mouse e voam para a câmera ao rolar ===== */
+/* ===== NOME: KINORA é uma janela; dentro passam os sites da Kinora. Ao rolar, a câmera entra pelo O ===== */
 (() => {
-  const nome = document.getElementById("nome"); if (!nome) return;
-  const pal = nome.querySelector(".pal"), txt = pal.textContent.trim(), CAM = 10, feixe = document.getElementById("feixe");
-  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  pal.textContent = "";
-  const ls = [...txt].map((ch, i) => {
-    const l = document.createElement("span"); l.className = "l"; l.style.setProperty("--i", i);
-    let h = '<span class="sobe">';
-    for (let k = CAM; k >= 1; k--) {
-      const u = (k - 1) / (CAM - 1);
-      const c = k === CAM ? "rgba(255,59,47,.9)" : `rgb(${Math.round(132 - 108 * u)},${Math.round(128 - 106 * u)},${Math.round(122 - 100 * u)})`;
-      h += `<span class="cam" style="--k:${k};--c:${c}">${ch}</span>`;
-    }
-    h += `<span class="face">${ch}</span>` + (ch === "O" ? '<span class="olho"></span>' : "") + "</span>";
-    l.innerHTML = h; pal.appendChild(l); return l;
-  });
-  let fs = 200, base = [], W = innerWidth, H = innerHeight;
+  const nome = document.getElementById("nome"), cv = document.getElementById("nomeCv"), cx = cv.getContext("2d"), rot = document.getElementById("nomeSite");
+  const imgs = [...document.querySelectorAll("#palco img.nx")], reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TXT = "KINORA", mk = document.createElement("canvas"); let W = 0, H = 0, dpr = 1, fs = 200, xs = [], base = 0, oC = [0, 0], tw = 0;
   function ajusta() {
-    W = innerWidth; H = innerHeight; const cel = W < 760;
-    nome.style.setProperty("--fs", "100px");
-    const w100 = pal.getBoundingClientRect().width || 1;
-    fs = Math.min(100 * W * (cel ? .9 : .84) / w100, H * (cel ? .15 : .3));
-    nome.style.setProperty("--fs", fs.toFixed(1) + "px");
-    nome.style.setProperty("--ww", pal.offsetWidth + "px");
-    base = ls.map((l) => { l.querySelector(".face").style.setProperty("--ox", l.offsetLeft + "px"); return l.offsetLeft + l.offsetWidth / 2; });
-    // o ponto vermelho fica no meio do O
-    const o = ls.find((l) => l.textContent.startsWith("O"));
-    if (o) { const f = o.querySelector(".face"), ol = o.querySelector(".olho"); ol.style.setProperty("--ol", (f.offsetWidth / 2 + fs * .012) + "px"); ol.style.setProperty("--ot", (f.offsetHeight * .5) + "px"); }
+    dpr = Math.min(devicePixelRatio || 1, 2); W = nome.clientWidth; const cel = innerWidth < 760;
+    cx.font = '800 100px Syne, sans-serif'; const larg = (t) => cx.measureText(t).width - 3 * (t.length - 1);
+    fs = Math.min(100 * W * (cel ? .9 : .86) / larg(TXT), innerHeight * (cel ? .15 : .29));
+    H = Math.round(fs * .86); nome.style.setProperty("--h", H + "px");
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.font = `800 ${fs}px Syne, sans-serif`; const esp = -.03 * fs;
+    const ws = [...TXT].map((c) => cx.measureText(c).width); tw = ws.reduce((a, b) => a + b, 0) + esp * (TXT.length - 1);
+    let x = (W - tw) / 2; xs = ws.map((w) => { const r = x; x += w + esp; return r; });
+    base = H * .5 + fs * .355;                                   // linha de base: letra centrada na altura
+    const iO = TXT.indexOf("O"); oC = [xs[iO] + ws[iO] / 2, H * .5];
+    nome.style.setProperty("--ox", oC[0] + "px"); nome.style.setProperty("--oy", (oC[1]) + "px");
+    // máscara única com as seis letras (recortar letra por letra apagaria as anteriores)
+    mk.width = cv.width; mk.height = cv.height; const m = mk.getContext("2d"); m.setTransform(dpr, 0, 0, dpr, 0, 0);
+    m.font = `800 ${fs}px Syne, sans-serif`; m.textBaseline = "alphabetic"; m.fillStyle = "#000"; [...TXT].forEach((c, i) => m.fillText(c, xs[i], base));
   }
-  const pronto = document.fonts && document.fonts.load ? document.fonts.load('800 100px "Syne"').catch(() => {}) : Promise.resolve();
-  pronto.then(() => { ajusta(); if (!reduz) requestAnimationFrame(anda); });
-  addEventListener("resize", ajusta);
-  if (reduz) return;
-  let mx = -1, my = -1, ult = 0; const cur = ls.map(() => ({x: 0, y: 0, z: 0})), voo = [1.15, .8, 1.45, 1, 1.3, .9];
-  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; ult = performance.now(); } }, {passive: true});
-  const t0 = performance.now();
-  function anda(agora) {
+  // imagem "cover" com leve deriva e mouse
+  let mx = 0, my = 0, smx = 0, smy = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+  const cobre = (im, t, alfa) => {
+    if (!im || !im.naturalWidth) return;
+    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (1.18 + .04 * Math.sin(t * .00025));
+    const iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+    cx.globalAlpha = alfa; const fy = +(im.dataset.y || .5); cx.drawImage(im, (W - iw) / 2 - smx * W * .06, (H - ih) * fy - smy * H * .5, iw, ih); cx.globalAlpha = 1;
+  };
+  let atual = 0, prox = 1, troca = -1, t0 = performance.now();
+  const TROCA = 3400, PASSA = 1000; let kz = 0;
+  function desenha(t) {
+    smx += (mx - smx) * .06; smy += (my - smy) * .06;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    // 1) os sites, com a troca em cortina e linha vermelha
+    cobre(imgs[atual], t, 1);
+    let lim = -1;
+    if (troca >= 0) {
+      const u = Math.min(1, (t - troca) / PASSA), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; lim = e * W;
+      cx.save(); cx.beginPath(); cx.rect(0, 0, lim, H); cx.clip(); cobre(imgs[prox], t, 1); cx.restore();
+      if (u >= 1) { atual = prox; prox = (prox + 1) % imgs.length; troca = -1; lim = -1; }
+    }
+    // 2) só dentro das letras
+    cx.globalCompositeOperation = "destination-in"; cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(mk, 0, 0); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.globalCompositeOperation = "source-over"; cx.font = `800 ${fs}px Syne, sans-serif`; cx.textBaseline = "alphabetic";
+    // 3) contorno fino e a linha da troca
+    cx.lineWidth = .8; cx.strokeStyle = "rgba(242,239,232,.16)"; [...TXT].forEach((c, i) => cx.strokeText(c, xs[i], base));
+    if (lim > 0) { const g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(255,59,47,0)"); g.addColorStop(.5, "rgba(255,90,70,1)"); g.addColorStop(1, "rgba(255,59,47,0)");
+      cx.fillStyle = g; cx.shadowColor = "rgba(255,59,47,.9)"; cx.shadowBlur = 18; cx.fillRect(lim - 1.5, 0, 3, H); cx.shadowBlur = 0; }
+    // 4) o ponto REC no meio do O
+    const pulso = reduz ? 1 : .75 + .25 * Math.sin(t * .005); cx.globalAlpha = Math.max(0, 1 - kz * 5);
+    cx.fillStyle = "#ff3b2f"; cx.beginPath(); cx.arc(oC[0], oC[1] + fs * .02, fs * .075 * pulso, 0, 6.283); cx.fill();
+    cx.fillStyle = `rgba(255,59,47,${.25 * (1 - pulso) + .05})`; cx.beginPath(); cx.arc(oC[0], oC[1] + fs * .02, fs * .13, 0, 6.283); cx.fill(); cx.globalAlpha = 1;
+  }
+  const mostra = () => { const im = imgs[troca >= 0 ? prox : atual]; if (im) rot.textContent = im.dataset.nome; };
+  function anda(t) {
     requestAnimationFrame(anda);
     const m = window.palcoM || 0;
-    if (m > .6) { if (nome.style.visibility !== "hidden") nome.style.visibility = "hidden"; return; }
+    if (m > .75) { if (nome.style.visibility !== "hidden") nome.style.visibility = "hidden"; return; }
     nome.style.visibility = "";
-    const t = (agora - t0) / 1000, r = pal.getBoundingClientRect(), cy = r.top + r.height / 2, R = fs * 1.45;
-    let ax = mx, ay = my;
-    if (agora - ult > 2500 || mx < 0) { ax = W * (.5 + .34 * Math.sin(t * .42)); ay = cy + fs * .9 * Math.sin(t * .67 + 1); }
-    const sai = m * m * 2.2;
-    ls.forEach((l, i) => {
-      const dx = ax - (r.left + base[i]), dy = ay - cy, inf = Math.exp(-(dx * dx + dy * dy) / (R * R)), c = cur[i];
-      const ry = Math.max(-1, Math.min(1, dx / (W * .45))) * 24, rx = -Math.max(-1, Math.min(1, dy / (H * .45))) * 20, tz = inf * fs * .3;
-      c.x += (rx - c.x) * .08; c.y += (ry - c.y) * .08; c.z += (tz - c.z) * .08;
-      l.style.transform = `translate3d(${(i - 2.5) * sai * fs * .25}px,${-sai * fs * .2}px,${c.z + sai * 900 * voo[i % 6]}px) rotateX(${c.x}deg) rotateY(${c.y}deg)`;
-    });
-    nome.style.opacity = Math.max(0, 1 - m * 3); if (feixe) feixe.style.opacity = Math.max(0, 1 - m * 2.2);
+    if (troca < 0 && t - t0 > TROCA) { troca = t; t0 = t + PASSA; mostra(); }
+    const k = Math.min(1, m / .55); kz = k;
+    desenha(t);
+    // mergulho: a câmera entra pelo O
+    const z = 1 + Math.pow(k, 2.2) * 26;
+    nome.style.transform = k > 0 ? `scale(${z.toFixed(3)})` : "";
+    nome.style.opacity = Math.max(0, 1 - Math.pow(k, 3) * 1.15).toFixed(3);
+    nome.querySelector(".dentro").style.opacity = Math.max(0, 1 - k * 6);
   }
+  const vai = () => { ajusta(); mostra(); if (reduz) { const um = () => desenha(0); imgs[0] && imgs[0].complete ? um() : imgs[0] && imgs[0].addEventListener("load", um); return; } requestAnimationFrame(anda); };
+  (document.fonts && document.fonts.load ? document.fonts.load('800 100px "Syne"').catch(() => {}) : Promise.resolve()).then(vai);
+  addEventListener("resize", () => { ajusta(); if (reduz) desenha(0); });
 })();
 
 /* ===== Sites: a página desce sozinha no celular; o navegador inclina com o mouse ===== */
