@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinora · Sites que parecem cinema</title>
-<meta name="description" content="A Kinora cria sites premium, com 3D e movimento, vídeos publicitários e motion para marcas que querem ser lembradas. Cada site é desenhado do zero.">
+<meta name="description" content="A Kinora cria sites premium, com 3D e movimento, vídeos publicitários e motion. Cada site é desenhado do zero, e você vê uma prévia grátis antes de decidir.">
 <link rel="canonical" href="https://pablosmithh.github.io/kinora/">
 <meta name="kinora-nivel" content="vitrine">
 <meta name="theme-color" content="#07080b">
@@ -54,6 +54,8 @@ p{margin:0}
 .topo>*{pointer-events:auto}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--d);letter-spacing:.02em}
 .marca i{width:9px;height:9px;border-radius:50%;background:var(--rec);display:block}
+.marca{transition:color .35s}
+.topo.claro .marca{color:var(--ink)}
 .pilula{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(13,15,20,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(242,239,232,.12)}
 .pilula a{display:inline-flex;align-items:center;min-height:40px;padding:0 1.05em;border-radius:999px;text-decoration:none;font-size:14px;color:#d6d3cc;transition:background-color .2s,color .2s}
 .pilula a:hover{background:rgba(242,239,232,.1);color:#fff}
@@ -94,8 +96,27 @@ p{margin:0}
 .sem3d .palco .fixo{position:relative;height:auto;padding:120px 0 40px;display:grid;gap:80px}
 .sem3d .cap{position:relative;opacity:1;left:auto;bottom:auto;max-width:none;padding:0 var(--g)}
 .sem3d .trilha,.sem3d .dica,.sem3d .etiqueta,.sem3d canvas{display:none}
-.sem3d .palco .gigante-alt{display:block}
-.gigante-alt{display:none;font:800 18vw/.8 var(--d);letter-spacing:-.05em;padding:0 var(--g)}
+
+/* ===== NOME: KINORA em letras com volume que olham o mouse ===== */
+@property --brilho{syntax:"<percentage>";inherits:true;initial-value:-30%}
+.nome{position:absolute;z-index:2;left:0;right:0;top:clamp(92px,12.5vh,150px);display:flex;justify-content:center;pointer-events:none;perspective:1100px;perspective-origin:50% 40%;--fs:200px;--prof:calc(var(--fs) * .016);animation:brilho 7s 1.9s infinite}
+@keyframes brilho{0%{--brilho:-30%}24%{--brilho:130%}100%{--brilho:130%}}
+.nome .pal{position:relative;display:flex;font:800 var(--fs)/.82 var(--d);letter-spacing:-.03em;transform-style:preserve-3d;white-space:nowrap}
+.nome .l{position:relative;display:block;transform-style:preserve-3d;will-change:transform}
+.nome .sobe{position:relative;display:block;transform-style:preserve-3d;transform-origin:50% 90%;animation:sobe 1.4s var(--e) backwards;animation-delay:calc(.25s + var(--i) * .075s)}
+@keyframes sobe{0%{opacity:0;transform:translateY(.3em) rotateX(-78deg);filter:blur(18px)}55%{filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.nome .cam{position:absolute;left:0;top:0;color:var(--c);transform:translateZ(calc(var(--k) * var(--prof) * -1))}
+.nome .face{position:relative;display:block;color:transparent;background:linear-gradient(100deg,#cfcac0 0%,#f2efe8 calc(var(--brilho) - 16%),#fff var(--brilho),#f2efe8 calc(var(--brilho) + 16%),#c9c4ba 100%);background-size:var(--ww,100%) 100%;background-position:calc(var(--ox,0px) * -1) 0;-webkit-background-clip:text;background-clip:text}
+.nome .olho{position:absolute;left:var(--ol,50%);top:var(--ot,50%);width:.15em;height:.15em;margin:-.075em 0 0 -.075em;border-radius:50%;background:var(--rec);transform:translateZ(2px);animation:rec 2.4s infinite}
+.nome .risco{position:absolute;left:50%;top:50%;width:min(96vw,1700px);height:2px;margin:-1px 0 0 calc(min(96vw,1700px) / -2);background:linear-gradient(90deg,transparent,rgba(255,59,47,.0) 8%,rgba(255,90,70,.9) 40%,#fff 50%,rgba(255,90,70,.9) 60%,rgba(255,59,47,0) 92%,transparent);box-shadow:0 0 22px 4px rgba(255,59,47,.45);transform:scaleX(0);opacity:0;animation:risco 1.6s .05s var(--e) both}
+@keyframes risco{0%{transform:scaleX(0);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.3);opacity:0}}
+.sem3d .nome{position:relative;top:auto;padding:0 var(--g)}
+.feixe{position:absolute;z-index:1;inset:0;pointer-events:none}
+.feixe::before,.feixe::after{content:"";position:absolute;inset:0}
+.feixe::before{background:conic-gradient(from 100deg at -10% -24%,transparent 0deg,rgba(255,232,206,.07) 7deg,rgba(255,242,226,.2) 14deg,rgba(255,232,206,.07) 21deg,transparent 29deg);filter:blur(16px);animation:feixe 6s ease-in-out infinite alternate}
+.feixe::after{background:radial-gradient(ellipse 46% 20% at 52% 22%,rgba(255,236,214,.13),transparent 70%)}
+@keyframes feixe{from{opacity:.7}to{opacity:1}}
+@media (max-width:640px){.feixe::before{background:conic-gradient(from 126deg at -28% -8%,transparent 0deg,rgba(255,232,206,.07) 7deg,rgba(255,242,226,.2) 12deg,rgba(255,232,206,.07) 17deg,transparent 24deg)}.feixe::after{background:radial-gradient(ellipse 60% 12% at 50% 27%,rgba(255,236,214,.14),transparent 70%)}}
 
 /* seções */
 section{position:relative}
@@ -125,15 +146,32 @@ section{position:relative}
 .nav-web .tipo{font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:.4em .9em;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(242,239,232,.2);color:var(--mute);white-space:nowrap}
 .nav-web a.ver{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:14px;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--rec)}
 
-/* o que vem em cada site */
-.inclui h2{font-size:clamp(38px,5vw,84px);max-width:14ch}
-.cartas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:clamp(48px,8vh,90px);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.cartas div{position:relative;background:var(--ink);padding:clamp(26px,3vw,44px);min-height:240px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
-.cartas div::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,50%),rgba(255,59,47,.14),transparent 60%);opacity:0;transition:opacity .3s}
-.cartas div:hover::before{opacity:1}
-.cartas svg{width:30px;height:30px;color:var(--rec);position:relative}
-.cartas b{font:600 21px/1.2 var(--d);letter-spacing:-.01em;position:relative}
-.cartas p{color:#b9b5ad;font-size:.98em;position:relative}
+/* a diferença: secção clara, comparação para arrastar */
+.papel{background:var(--paper);color:var(--ink);padding:clamp(100px,16vh,180px) var(--g) clamp(90px,14vh,160px);border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:2}
+.papel .cx{color:#6b6760}
+.papel-cab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}
+.papel h2{font-size:clamp(40px,5.2vw,92px);margin-top:20px}
+.papel h2 em{font-style:normal;color:var(--rec)}
+.papel-cab>p{color:#4a4741;max-width:36ch;font-size:1.08em}
+.compara{position:relative;margin-top:clamp(44px,7vh,80px);aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 50px 100px -40px rgba(7,8,11,.55),0 0 0 1px rgba(7,8,11,.08);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compara .antes{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compara .linha{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 24px rgba(255,59,47,.6);pointer-events:none}
+.compara .linha span{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--rec);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,59,47,.45)}
+.compara input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compara input:focus-visible+.linha,.compara:focus-within .linha span{outline:3px solid #fff;outline-offset:3px}
+.compara .rot{position:absolute;bottom:18px;z-index:2;padding:.5em 1em;border-radius:999px;font:500 14px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}
+.compara .r-antes{left:18px;background:rgba(255,255,255,.85);color:#555}
+.compara .r-depois{right:18px;background:rgba(7,8,11,.7);color:var(--paper);display:flex;align-items:center;gap:8px}
+.compara .r-depois i{width:8px;height:8px;border-radius:50%;background:var(--rec)}
+.papel .nota{margin-top:16px;font-size:14px;color:#6b6760}
+.inclui2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,90px);margin-top:clamp(90px,14vh,150px)}
+.inclui2 h3{font-size:clamp(28px,2.6vw,42px)}
+.inclui2 ol{list-style:none;margin:0;padding:0;counter-reset:inc;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
+.inclui2 li{counter-increment:inc;display:grid;grid-template-columns:44px 1fr;gap:4px 10px;padding:24px 0;border-top:1px solid rgba(7,8,11,.14)}
+.inclui2 li::before{content:"0" counter(inc);grid-row:span 2;font:600 14px/1.6 var(--d);letter-spacing:.14em;color:var(--rec)}
+.inclui2 li b{font:600 21px/1.25 var(--d);letter-spacing:-.01em}
+.inclui2 li span{color:#56524b;font-size:.97em}
 
 /* vídeos */
 .videos{background:var(--room);overflow:clip}
@@ -155,7 +193,12 @@ section{position:relative}
 /* passos */
 .passos h2{font-size:clamp(38px,5vw,84px);max-width:12ch}
 .passos ol{list-style:none;margin:clamp(48px,8vh,90px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,40px);counter-reset:p}
-.passos li{border-top:1px solid var(--line);padding-top:24px;counter-increment:p}
+.passos li{padding-top:30px;counter-increment:p;opacity:.38;transition:opacity .5s ease}
+.passos li.on{opacity:1}
+.passos ol{margin-top:0!important}
+.passos .fio{position:relative;height:2px;background:var(--line);margin-top:clamp(48px,8vh,90px)}
+.passos .fio i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);background:var(--rec);box-shadow:0 0 18px rgba(255,59,47,.7)}
+.passos li:nth-child(2) b::after{content:"grátis";margin-left:10px;padding:.2em .6em;border-radius:999px;background:var(--rec);color:#fff;font:500 12px/1 var(--b);letter-spacing:.1em;text-transform:uppercase;vertical-align:4px}
 .passos li::before{content:"0" counter(p);display:block;font:600 14px/1 var(--d);letter-spacing:.2em;color:var(--rec);margin-bottom:20px}
 .passos li b{display:block;font:600 23px/1.15 var(--d);letter-spacing:-.02em;margin-bottom:12px}
 .passos li p{color:#b9b5ad;font-size:.98em}
@@ -165,6 +208,16 @@ section{position:relative}
 .fim h2{font-size:clamp(42px,6.4vw,110px);max-width:14ch;margin:20px auto 0}
 .fim p.sub{color:#cfcbc3;max-width:46ch;margin:26px auto 0}
 .fim .acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pede{max-width:720px;margin:40px auto 0;text-align:left}
+.pede label{display:block;font-size:14px;color:var(--mute);margin:0 0 10px 22px}
+.pede .campo{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--room);box-shadow:inset 0 0 0 1px rgba(242,239,232,.16);transition:box-shadow .3s}
+.pede .campo:focus-within{box-shadow:inset 0 0 0 1px var(--rec),0 0 0 6px rgba(255,59,47,.12)}
+.pede input{flex:1;min-width:0;border:0;background:transparent;color:var(--paper);font:400 17px/1 var(--b);padding:0 18px;min-height:52px}
+.pede input::placeholder{color:#6d717c}
+.pede input:focus{outline:none}
+.pede .bt{white-space:nowrap}
+.pede .mini{margin:12px 0 0 22px;font-size:14px;color:var(--mute)}
+.fim .acoes{margin-top:22px}
 .fim .gigante{font:800 clamp(56px,14.6vw,300px)/.8 var(--d);letter-spacing:-.05em;margin-top:clamp(80px,14vh,150px);white-space:nowrap;user-select:none;color:transparent;-webkit-text-stroke:1px rgba(242,239,232,.22);background:radial-gradient(260px circle at var(--x,-999px) var(--y,-999px),var(--rec),transparent 70%);-webkit-background-clip:text;background-clip:text}
 .rod{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);text-align:left}
 
@@ -177,8 +230,8 @@ section{position:relative}
 
 @media (max-width:900px){
   .pilula{display:none}
-  .cartas{grid-template-columns:1fr 1fr}
   .passos ol{grid-template-columns:1fr 1fr;row-gap:40px}
+  .papel-cab,.inclui2{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .cap,.cap0{left:var(--g);right:var(--g);max-width:none;bottom:26px}
@@ -192,14 +245,23 @@ section{position:relative}
   .trilha button i{width:18px}
   .trilha button.on i{width:34px}
   .dica{display:none}
-  .cartas{grid-template-columns:1fr}
-  .cartas div{min-height:0}
+  .nome{top:clamp(140px,23svh,230px)}
   .passos ol{grid-template-columns:1fr}
+  .inclui2 ol{grid-template-columns:1fr}
+  .papel h2{font-size:clamp(28px,8.2vw,44px)}
+  .compara{aspect-ratio:390/720;max-width:420px;margin-left:auto;margin-right:auto}
+  .pede .campo{flex-direction:column;border-radius:22px}
+  .pede input{min-height:54px}
+  .pede .bt{justify-content:center}
+  .passos .fio{display:none}
+  .passos li{opacity:1}
   .nav-web{width:80vw}
   .obras .abre{width:84vw}
 }
 @media (prefers-reduced-motion:reduce){
-  .rec,.palco .grao,.dica .rato::after{animation:none}
+  .rec,.palco .grao,.dica .rato::after,.nome,.nome .sobe,.nome .olho{animation:none}
+  .nome .risco{display:none}
+  .feixe::before{animation:none}
   .nav-web .janela img{transition:none}
 }
 </style>
@@ -212,22 +274,23 @@ section{position:relative}
   <nav class="pilula" aria-label="Menu">
     <a href="#sites">Sites</a><a href="#videos">Vídeos</a><a href="#como">Como funciona</a>
   </nav>
-  <a class="bt rec-bt" href="https://wa.me/41762443776?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Kinora%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener" data-ima=".25">Pedir orçamento</a>
+  <a class="bt rec-bt" href="https://wa.me/41762443776?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Kinora%20e%20quero%20uma%20pr%C3%A9via%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" data-ima=".25">Prévia grátis</a>
 </header>
 
 <main id="topo">
 <section class="palco" id="palco" aria-label="Kinora: sites, vídeo publicitário e motion">
   <div class="fixo">
-    <canvas id="cena" aria-label="Milhares de partículas 3D formam a palavra KINORA e, ao rolar, viram um site, um celular com um comercial e uma forma de motion"></canvas>
+    <canvas id="cena" aria-label="Ao rolar, milhares de partículas 3D formam um site, um celular com um comercial e uma forma de motion"></canvas>
     <div class="vinheta" aria-hidden="true"></div>
     <div class="grao" aria-hidden="true"></div>
-    <div class="gigante-alt" aria-hidden="true">KINORA</div>
+    <div class="feixe" id="feixe" aria-hidden="true"></div>
+    <div class="nome" id="nome" aria-hidden="true"><span class="risco"></span><div class="pal">KINORA</div></div>
 
     <div class="cap cap0" data-c="0">
       <p class="cx"><span class="rec" aria-hidden="true"></span>Estúdio de sites e vídeo</p>
       <h1>Sites que parecem <em>cinema.</em></h1>
-      <p>A Kinora desenha cada site do zero, com luz, 3D e movimento, para a sua marca ser lembrada no primeiro segundo.</p>
-      <div class="acoes"><a class="bt rec-bt" href="#contato" data-ima=".3">Quero um site assim</a><a class="bt vazio" href="#sites">Ver os sites</a></div>
+      <p>Desenhamos cada site do zero, com luz, 3D e movimento. Antes de pagar qualquer coisa, você recebe uma prévia grátis do seu site.</p>
+      <div class="acoes"><a class="bt rec-bt" href="#contato" data-ima=".3">Quero a minha prévia grátis</a><a class="bt vazio" href="#sites">Ver os modelos</a></div>
     </div>
     <div class="cap" data-c="1">
       <p class="cx">01 · Criação de sites <span class="foco">O nosso foco</span></p>
@@ -260,12 +323,11 @@ section{position:relative}
 
     <!-- texturas da cena (no HTML para o arquivo único) -->
     <div hidden>
-      <img class="tx" src="img2/t-roestwerk.webp" alt="" data-nome="Röstwerk" data-tipo="conceito">
-      <img class="tx" src="img2/t-vivi.webp" alt="" data-nome="Vivi Assad" data-tipo="amostra">
-      <img class="tx" src="img2/t-glanzwerk.webp" alt="" data-nome="Glanzwerk" data-tipo="conceito">
-      <img class="tx" src="img2/t-leonan.webp" alt="" data-nome="Leonan Bastos" data-tipo="amostra">
-      <img class="tx" src="img2/t-natural.webp" alt="" data-nome="Natural Beauty" data-tipo="amostra">
-      <img class="tx" src="img2/t-caetano.webp" alt="" data-nome="Caetano" data-tipo="amostra">
+      <img class="tx" src="img2/t-maisonarc.webp" alt="" data-nome="Maison Arc" data-tipo="modelo">
+      <img class="tx" src="img2/t-roestwerk.webp" alt="" data-nome="Röstwerk" data-tipo="modelo">
+      <img class="tx" src="img2/t-brasalenta.webp" alt="" data-nome="Brasa Lenta" data-tipo="modelo">
+      <img class="tx" src="img2/t-glanzwerk.webp" alt="" data-nome="Glanzwerk" data-tipo="modelo">
+      <img class="tx" src="img2/t-bergsirup.webp" alt="" data-nome="Bergsirup" data-tipo="modelo">
       <video id="vtx" muted loop playsinline preload="auto" src="vid/orva.mp4"></video>
     </div>
   </div>
@@ -277,29 +339,40 @@ section{position:relative}
       <p class="cx">Sites</p>
       <h2 style="margin-top:20px">Cada um, um desenho novo.</h2>
       <p>Passe o mouse sobre um site para ver a página inteira descer.</p>
-      <p class="leg"><b>Conceito</b>: marca criada pela Kinora para mostrar uma ideia.<br><b>Amostra</b>: proposta feita para uma empresa real; não é o site oficial dela.</p>
+      <p class="leg">Todos são <b>modelos</b>: marcas inventadas pela Kinora para mostrar o que fazemos. O seu site sai com um desenho novo, só seu.</p>
     </div>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>roestwerk · conceito</span></div><div class="janela"><img src="img2/p-roestwerk.webp" alt="Página do Röstwerk, torrefação com a palavra RÖSTEN gigante e grãos de café em brasa" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Röstwerk</b><span>Torrefação · Zurique</span></div><span class="tipo">Conceito</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>vivi assad · amostra</span></div><div class="janela"><img src="img2/p-vivi.webp" alt="Página da Vivi Assad com o mapa do rosto que mostra cada procedimento" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Vivi Assad</b><span>Estética facial · Lisboa</span><br><a class="ver" href="https://pablosmithh.github.io/vivi-assad-amostra/" target="_blank" rel="noopener">Abrir a amostra ↗</a></div><span class="tipo">Amostra</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>glanzwerk · conceito</span></div><div class="janela"><img src="img2/p-glanzwerk.webp" alt="Página do Glanzwerk com um carro azul na frente da palavra GLANZ" loading="lazy" width="1200" height="3000"></div></div><figcaption><div><b>Glanzwerk</b><span>Estética automotiva · Suíça</span></div><span class="tipo">Conceito</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>leonan bastos · amostra</span></div><div class="janela"><img src="img2/p-leonan.webp" alt="Página do cabeleireiro Leonan Bastos com a palavra BALAYAGE dourada" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Leonan Bastos</b><span>Cabeleireiro · Lisboa</span><br><a class="ver" href="https://pablosmithh.github.io/leonan-bastos-amostra/" target="_blank" rel="noopener">Abrir a amostra ↗</a></div><span class="tipo">Amostra</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>bergsirup · conceito</span></div><div class="janela"><img src="img2/p-bergsirup.webp" alt="Página do Bergsirup com a garrafa de xarope e quatro sabores" loading="lazy" width="1200" height="1500"></div></div><figcaption><div><b>Bergsirup</b><span>Xaropes · Suíça</span></div><span class="tipo">Conceito</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>andermatt facility · amostra</span></div><div class="janela"><img src="img2/p-andermatt.webp" alt="Página da Andermatt Immo Facility, limpeza com garantia" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Andermatt Facility</b><span>Limpeza e facility · Solothurn</span><br><a class="ver" href="https://pablosmithh.github.io/andermatt-vorschau/" target="_blank" rel="noopener">Abrir a amostra ↗</a></div><span class="tipo">Amostra</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>natural beauty · amostra</span></div><div class="janela"><img src="img2/p-natural.webp" alt="Página da Natural Beauty com a palavra BEAUTY e uma borboleta de partículas" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Natural Beauty</b><span>Spa · Lisboa</span><br><a class="ver" href="https://pablosmithh.github.io/natural-beauty-amostra/" target="_blank" rel="noopener">Abrir a amostra ↗</a></div><span class="tipo">Amostra</span></figcaption></figure>
-    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>caetano · amostra</span></div><div class="janela"><img src="img2/p-caetano.webp" alt="Página do Restaurante Caetano com uma faca que corta a palavra Caetano" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Caetano</b><span>Restaurante · Porto</span></div><span class="tipo">Amostra</span></figcaption></figure>
+    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>maison arc · modelo</span></div><div class="janela"><img src="img2/p-maisonarc.webp" alt="Página da Maison Arc, ateliê de sobrancelhas: a palavra BRAUEN pintada com pigmento pelo cursor e uma sobrancelha desenhada fio a fio" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Maison Arc</b><span>Sobrancelhas · Zurique</span></div><span class="tipo">Modelo</span></figcaption></figure>
+    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>roestwerk · modelo</span></div><div class="janela"><img src="img2/p-roestwerk.webp" alt="Página do Röstwerk, torrefação com a palavra RÖSTEN gigante e grãos de café em brasa" loading="lazy" width="1200" height="4500"></div></div><figcaption><div><b>Röstwerk</b><span>Torrefação · Zurique</span></div><span class="tipo">Modelo</span></figcaption></figure>
+    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>brasa lenta · modelo</span></div><div class="janela"><img src="img2/p-brasalenta.webp" alt="Página da churrascaria Brasa Lenta: a palavra RODÍZIO sobre o fogo e o cartão verde e vermelho do rodízio" loading="lazy" width="1200" height="3000"></div></div><figcaption><div><b>Brasa Lenta</b><span>Churrascaria · Zurique</span></div><span class="tipo">Modelo</span></figcaption></figure>
+    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>glanzwerk · modelo</span></div><div class="janela"><img src="img2/p-glanzwerk.webp" alt="Página do Glanzwerk com um carro azul na frente da palavra GLANZ" loading="lazy" width="1200" height="3000"></div></div><figcaption><div><b>Glanzwerk</b><span>Estética automotiva · Suíça</span></div><span class="tipo">Modelo</span></figcaption></figure>
+    <figure class="nav-web"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>bergsirup · modelo</span></div><div class="janela"><img src="img2/p-bergsirup.webp" alt="Página do Bergsirup com a garrafa de xarope e quatro sabores" loading="lazy" width="1200" height="1500"></div></div><figcaption><div><b>Bergsirup</b><span>Xaropes · Suíça</span></div><span class="tipo">Modelo</span></figcaption></figure>
   </div></div>
 </section>
 
-<section class="bloco inclui" aria-labelledby="i-t">
-  <p class="cx">Em cada site</p>
-  <h2 id="i-t" data-texto style="margin-top:22px">Bonito, e funcionando de verdade.</h2>
-  <div class="cartas" data-entra="filhos">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>Desenho só seu</b><p>Paleta, letra e uma interação pensadas para o seu negócio. Nenhum site nosso é igual ao outro.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg><b>3D e movimento</b><p>O produto gira, a página responde ao mouse, a rolagem conta uma história.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><b>Perfeito no celular</b><p>Desenhado primeiro para a tela pequena, onde a maior parte das pessoas vai abrir.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><b>Pronto para o Google</b><p>Títulos, descrições e dados certos para a sua empresa aparecer na busca e no mapa.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><b>Contato que vira cliente</b><p>WhatsApp, formulário e agendamento no lugar certo, sem o cliente procurar.</p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><b>Rápido e em dia com a lei</b><p>Carrega rápido, tem página de privacidade e segue as regras de dados da Europa.</p></div>
+<section class="papel" id="diferenca" aria-labelledby="d-t">
+  <div class="papel-cab">
+    <div><p class="cx">A diferença</p>
+    <h2 id="d-t" data-texto>A mesma churrascaria. <em>Dois sites.</em></h2></div>
+    <p data-entra>Arraste a linha. De um lado, um site como tantos. Do outro, o que a Kinora faz com o mesmo negócio.</p>
+  </div>
+  <div class="compara" id="compara" style="--x:50%" data-entra>
+    <picture><source media="(max-width:640px)" srcset="img2/ad-depois-cel.webp" width="780" height="1440"><img src="img2/ad-depois.webp" alt="Site da Brasa Lenta feito pela Kinora: a palavra RODÍZIO sobre o fogo e o cartão verde do rodízio" width="1600" height="1000" loading="lazy"></picture>
+    <div class="antes"><picture><source media="(max-width:640px)" srcset="img2/ad-antes-cel.webp" width="780" height="1440"><img src="img2/ad-antes.webp" alt="O mesmo restaurante num site comum: menu em caixa alta, foto com Willkommen e três caixas de texto" width="1600" height="1000" loading="lazy"></picture></div>
+    <span class="rot r-antes">Site comum</span><span class="rot r-depois"><i></i>Kinora</span>
+    <div class="linha" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar o site comum com o site da Kinora">
+  </div>
+  <p class="nota">Brasa Lenta é uma marca inventada. Os dois sites foram feitos pela Kinora, só para comparar.</p>
+  <div class="inclui2">
+    <h3>Em cada site<br>que entregamos</h3>
+    <ol data-entra="filhos">
+      <li><b>Desenho só seu</b><span>Paleta, letra e uma interação pensadas para o seu negócio. Nenhum site nosso é igual a outro.</span></li>
+      <li><b>3D e movimento</b><span>O produto gira, a página responde ao mouse, a rolagem conta uma história.</span></li>
+      <li><b>Perfeito no celular</b><span>Desenhado primeiro para a tela pequena, onde a maior parte das pessoas vai abrir.</span></li>
+      <li><b>Pronto para o Google</b><span>Títulos, descrições e dados certos para a sua empresa aparecer na busca e no mapa.</span></li>
+      <li><b>Contato que vira cliente</b><span>WhatsApp, formulário e agendamento no lugar certo, sem o cliente procurar.</span></li>
+      <li><b>Rápido e em dia com a lei</b><span>Carrega rápido, tem página de privacidade e segue as regras de dados da Europa.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -309,20 +382,21 @@ section{position:relative}
     <p data-entra>Comerciais e motion feitos pela Kinora, do roteiro à trilha. Toque num vídeo para ouvir.</p>
   </div>
   <div class="rolo" data-entra="filhos">
-    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/orva.webp" data-src="vid/orva.mp4" aria-label="Comercial da garrafa ORVA"></video><button class="som" aria-label="Ligar o som do comercial ORVA">♪ Ouvir</button></div><figcaption><b>ORVA</b><span>Comercial · garrafa térmica · conceito</span></figcaption></figure>
-    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/superlata.webp" data-src="vid/superlata.mp4" aria-label="Comercial da bebida Super Lata"></video><button class="som" aria-label="Ligar o som do comercial Super Lata">♪ Ouvir</button></div><figcaption><b>Super Lata</b><span>Comercial · bebida · conceito</span></figcaption></figure>
+    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/orva.webp" data-src="vid/orva.mp4" aria-label="Comercial da garrafa ORVA"></video><button class="som" aria-label="Ligar o som do comercial ORVA">♪ Ouvir</button></div><figcaption><b>ORVA</b><span>Comercial · garrafa térmica · modelo</span></figcaption></figure>
+    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/superlata.webp" data-src="vid/superlata.mp4" aria-label="Comercial da bebida Super Lata"></video><button class="som" aria-label="Ligar o som do comercial Super Lata">♪ Ouvir</button></div><figcaption><b>Super Lata</b><span>Comercial · bebida · modelo</span></figcaption></figure>
     <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/gta6.webp" data-src="vid/gta6.mp4" aria-label="Short em motion 3D sobre as vendas do GTA 6"></video><button class="som" aria-label="Ligar o som do short GTA 6">♪ Ouvir</button></div><figcaption><b>GTA 6 em 1 dia</b><span>Motion 3D · YouTube Shorts</span></figcaption></figure>
-    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/graonorte.webp" data-src="vid/graonorte.mp4" aria-label="Vídeo do café Grão Norte"></video><button class="som" aria-label="Ligar o som do vídeo Grão Norte">♪ Ouvir</button></div><figcaption><b>Grão Norte</b><span>Motion · café · conceito</span></figcaption></figure>
-    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/aruana.webp" data-src="vid/aruana.mp4" aria-label="Vídeo do café Aruanã"></video><button class="som" aria-label="Ligar o som do vídeo Aruanã">♪ Ouvir</button></div><figcaption><b>Aruanã</b><span>Motion · café · conceito</span></figcaption></figure>
+    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/graonorte.webp" data-src="vid/graonorte.mp4" aria-label="Vídeo do café Grão Norte"></video><button class="som" aria-label="Ligar o som do vídeo Grão Norte">♪ Ouvir</button></div><figcaption><b>Grão Norte</b><span>Motion · café · modelo</span></figcaption></figure>
+    <figure class="tela"><div class="cel"><video muted loop playsinline preload="none" poster="vid/aruana.webp" data-src="vid/aruana.mp4" aria-label="Vídeo do café Aruanã"></video><button class="som" aria-label="Ligar o som do vídeo Aruanã">♪ Ouvir</button></div><figcaption><b>Aruanã</b><span>Motion · café · modelo</span></figcaption></figure>
   </div>
 </section>
 
 <section class="bloco passos" id="como" aria-labelledby="c-t">
   <p class="cx">Como funciona</p>
   <h2 id="c-t" data-texto style="margin-top:22px">Do primeiro “olá” ao site no ar.</h2>
-  <ol data-entra="filhos">
+  <div class="fio" aria-hidden="true"><i id="fioLuz"></i></div>
+  <ol id="passosLista">
     <li><b>Conversa</b><p>Você conta o que a sua empresa faz e quem você quer atrair. Sem compromisso.</p></li>
-    <li><b>Prévia</b><p>Mostramos uma prévia do seu site antes de você decidir. Você vê como vai ficar, não imagina.</p></li>
+    <li><b>Prévia grátis</b><p>Fazemos uma prévia do seu site antes de você decidir. Você vê como vai ficar, não imagina, e não paga nada por isso.</p></li>
     <li><b>Ajustes</b><p>Textos, fotos e detalhes do jeito que você quer, até ficar certo.</p></li>
     <li><b>No ar</b><p>Domínio, Google e contato funcionando. A sua marca pronta para ser vista.</p></li>
   </ol>
@@ -331,9 +405,14 @@ section{position:relative}
 <section class="fim" id="contato" aria-labelledby="f-t">
   <p class="cx"><span class="rec" aria-hidden="true"></span>Próximo projeto</p>
   <h2 id="f-t" data-texto>O seu site pode ser o próximo.</h2>
-  <p class="sub">Conte em uma mensagem no WhatsApp o que a sua empresa faz. Respondemos com uma ideia para o seu site.</p>
+  <p class="sub">Escreva o Instagram ou o site atual da sua empresa. Respondemos com uma prévia do seu site novo, sem compromisso e sem custo.</p>
+  <form class="pede" id="pede" data-entra>
+    <label for="insta">Instagram ou site da sua empresa</label>
+    <div class="campo"><input id="insta" name="insta" placeholder="@suaempresa ou suaempresa.ch" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="bt rec-bt" type="submit">Pedir a minha prévia grátis <span aria-hidden="true">→</span></button></div>
+    <p class="mini">Abre o WhatsApp com a mensagem pronta. Nada é enviado sem você tocar em enviar.</p>
+  </form>
   <div class="acoes">
-    <a class="bt rec-bt" href="https://wa.me/41762443776?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Kinora%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener" data-ima=".3"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>Falar no WhatsApp</a>
+    <a class="bt vazio" href="https://wa.me/41762443776?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Kinora%20e%20quero%20uma%20pr%C3%A9via%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2z"/></svg>Falar no WhatsApp</a>
     <a class="bt vazio" href="tel:+41762443776">+41 76 244 37 76</a>
   </div>
   <div class="gigante" id="gig" aria-hidden="true">KINORA</div>
@@ -364,24 +443,6 @@ KIT.iniciar();
   let VW = VH, cel = false, N = 0, geo, pts, L = {};
   const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
-  function amostraTexto(texto, largura, cx, cy, n) {
-    const c = document.createElement("canvas"); let x = c.getContext("2d"); x.font = "800 400px Syne, sans-serif";
-    c.width = Math.ceil(x.measureText(texto).width + 160); c.height = 560; x = c.getContext("2d");
-    x.fillStyle = "#fff"; x.font = "800 400px Syne, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.fillText(texto, c.width / 2, c.height / 2 + 16);
-    const d = x.getImageData(0, 0, c.width, c.height).data, cheios = [];
-    for (let y = 0; y < c.height; y += 3) for (let i = 0; i < c.width; i += 3) if (d[(y * c.width + i) * 4 + 3] > 128) cheios.push(i, y);
-    // medir a caixa real da palavra
-    let x0 = 1e9, x1 = -1e9; for (let k = 0; k < cheios.length; k += 2) { x0 = Math.min(x0, cheios[k]); x1 = Math.max(x1, cheios[k]); }
-    const esc = largura / (x1 - x0), out = new Float32Array(n * 3), m = cheios.length / 2;
-    for (let k = 0; k < n; k++) {
-      const j = (rnd() * m | 0) * 2;
-      out[k * 3] = cx + (cheios[j] - (x0 + x1) / 2 + rnd() * 3) * esc;
-      out[k * 3 + 1] = cy - (cheios[j + 1] - c.height / 2 + rnd() * 3) * esc;
-      out[k * 3 + 2] = (rnd() - .5) * .35;
-    }
-    return out;
-  }
   // retângulo arredondado: parte na borda (grossa), parte preenchendo (atrás da imagem)
   function amostraMoldura(w, h, cx, cy, n, raio, barra) {
     const out = new Float32Array(n * 3), borda = .5;
@@ -409,6 +470,18 @@ KIT.iniciar();
     const g = new THREE.TorusKnotGeometry(1, .34, 320, 40, 2, 3), p = g.attributes.position.array, v = p.length / 3, out = new Float32Array(n * 3);
     for (let k = 0; k < n; k++) { const j = (rnd() * v | 0) * 3; out[k * 3] = p[j] * esc + (rnd() - .5) * .03; out[k * 3 + 1] = p[j + 1] * esc + (rnd() - .5) * .03; out[k * 3 + 2] = p[j + 2] * esc + (rnd() - .5) * .03; }
     g.dispose(); L.noC = [cx, cy]; return out;
+  }
+  function amostraFeixe(n) { // poeira dentro de um feixe de projetor que vem do alto, à esquerda, até o nome
+    const out = new Float32Array(n * 3), cel = VW < VH;
+    const A = new THREE.Vector3(-VW * (cel ? .62 : .6), VH * .78, -3), T = new THREE.Vector3(VW * (cel ? .2 : .14), VH * (cel ? .08 : .17), 0);
+    const d = T.clone().sub(A), L = d.length() * 1.35; d.normalize();
+    const u = new THREE.Vector3(-d.y, d.x, 0).normalize(), w = new THREE.Vector3(0, 0, 1);
+    for (let k = 0; k < n; k++) {
+      const t = Math.pow(rnd(), .55), r = t * L * (cel ? .26 : .2) * Math.sqrt(rnd()), a = rnd() * Math.PI * 2;
+      const p = A.clone().addScaledVector(d, t * L).addScaledVector(u, Math.cos(a) * r).addScaledVector(w, Math.sin(a) * r * .8);
+      out[k * 3] = p.x; out[k * 3 + 1] = p.y; out[k * 3 + 2] = p.z;
+    }
+    return out;
   }
   function amostraPoeira(n) {
     const out = new Float32Array(n * 3);
@@ -446,7 +519,7 @@ KIT.iniciar();
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = (1.3 + aR.y * 1.8 + k * 2.) * uPx * (10. / -mv.z);
-        vA = .55 + .45 * aR.y; vRec = step(.93, aR.x) + k * .6;
+        vA = (.55 + .45 * aR.y) * (.3 + .7 * smoothstep(0., .9, uM)); vRec = step(.93, aR.x) + k * .6;
       }`,
     fragmentShader: `
       varying float vA; varying float vRec;
@@ -493,7 +566,6 @@ KIT.iniciar();
     uni.uRaio.value = cel ? .7 : .85;
     const nAlvo = cel ? 38000 : 90000;
     // posições de cada capítulo
-    const k0 = cel ? {w: VW * .88, x: 0, y: VH * .2} : {w: Math.min(VW * .8, 10.5), x: 0, y: VH * .235};
     const bw = cel ? VW * .86 : Math.min(VW * .42, 6), bh = bw * .625, bx = cel ? 0 : VW * .16, by = cel ? VH * .2 : VH * .05;
     const pw = cel ? VH * .2 : VH * .3, ph = pw * 16 / 9, px = cel ? 0 : VW * .16, py = cel ? VH * .2 : 0;
     const ne = cel ? VW * .24 : Math.min(VW * .115, 1.55), nx = cel ? 0 : VW * .16, ny = cel ? VH * .2 : 0;
@@ -505,7 +577,7 @@ KIT.iniciar();
       geo.setAttribute("aR", new THREE.BufferAttribute(aR, 2));
       if (!pts) { pts = new THREE.Points(geo, mat); pts.frustumCulled = false; grupo.add(pts); } else pts.geometry = geo;
     }
-    geo.setAttribute("a0", new THREE.BufferAttribute(amostraTexto("KINORA", k0.w, k0.x, k0.y, N), 3));
+    geo.setAttribute("a0", new THREE.BufferAttribute(amostraFeixe(N), 3));
     geo.setAttribute("a1", new THREE.BufferAttribute(amostraMoldura(bw, bh, bx, by, N, bw * .025, bh * .055), 3));
     geo.setAttribute("a2", new THREE.BufferAttribute(amostraMoldura(pw, ph, px, py, N, pw * .14, 0), 3));
     geo.setAttribute("a3", new THREE.BufferAttribute(amostraNo(N, nx, ny, ne), 3));
@@ -554,7 +626,7 @@ KIT.iniciar();
     requestAnimationFrame(quadro);
     if (!visivel) return;
     const t = (agora - t0) / 1000; uni.uT.value = reduz ? 0 : t;
-    alvoM = progresso(); m += (alvoM - m) * (reduz ? 1 : .085); if (Math.abs(alvoM - m) < 1e-4) m = alvoM; uni.uM.value = m;
+    alvoM = progresso(); m += (alvoM - m) * (reduz ? 1 : .085); if (Math.abs(alvoM - m) < 1e-4) m = alvoM; uni.uM.value = m; window.palcoM = m;
     // sem mouse (celular ou parado), uma "mão" invisível passa devagar
     let ax = mx, ay = my;
     if (performance.now() - ultimoMov > 2500) { ax = .55 * Math.sin(t * .4); ay = .35 * Math.sin(t * .63 + 1); forca += ((cel ? .55 : .35) - forca) * .03; }
@@ -586,6 +658,62 @@ KIT.iniciar();
   (document.fonts && document.fonts.load ? document.fonts.load('800 100px "Syne"').catch(() => {}) : Promise.resolve()).then(() => { if (document.readyState === "complete") comecar(); else addEventListener("load", comecar); });
 })();
 
+/* ===== NOME: KINORA com volume; as letras levantam, olham o mouse e voam para a câmera ao rolar ===== */
+(() => {
+  const nome = document.getElementById("nome"); if (!nome) return;
+  const pal = nome.querySelector(".pal"), txt = pal.textContent.trim(), CAM = 10, feixe = document.getElementById("feixe");
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  pal.textContent = "";
+  const ls = [...txt].map((ch, i) => {
+    const l = document.createElement("span"); l.className = "l"; l.style.setProperty("--i", i);
+    let h = '<span class="sobe">';
+    for (let k = CAM; k >= 1; k--) {
+      const u = (k - 1) / (CAM - 1);
+      const c = k === CAM ? "rgba(255,59,47,.9)" : `rgb(${Math.round(132 - 108 * u)},${Math.round(128 - 106 * u)},${Math.round(122 - 100 * u)})`;
+      h += `<span class="cam" style="--k:${k};--c:${c}">${ch}</span>`;
+    }
+    h += `<span class="face">${ch}</span>` + (ch === "O" ? '<span class="olho"></span>' : "") + "</span>";
+    l.innerHTML = h; pal.appendChild(l); return l;
+  });
+  let fs = 200, base = [], W = innerWidth, H = innerHeight;
+  function ajusta() {
+    W = innerWidth; H = innerHeight; const cel = W < 760;
+    nome.style.setProperty("--fs", "100px");
+    const w100 = pal.getBoundingClientRect().width || 1;
+    fs = Math.min(100 * W * (cel ? .9 : .84) / w100, H * (cel ? .15 : .3));
+    nome.style.setProperty("--fs", fs.toFixed(1) + "px");
+    nome.style.setProperty("--ww", pal.offsetWidth + "px");
+    base = ls.map((l) => { l.querySelector(".face").style.setProperty("--ox", l.offsetLeft + "px"); return l.offsetLeft + l.offsetWidth / 2; });
+    // o ponto vermelho fica no meio do O
+    const o = ls.find((l) => l.textContent.startsWith("O"));
+    if (o) { const f = o.querySelector(".face"), ol = o.querySelector(".olho"); ol.style.setProperty("--ol", (f.offsetWidth / 2 + fs * .012) + "px"); ol.style.setProperty("--ot", (f.offsetHeight * .5) + "px"); }
+  }
+  const pronto = document.fonts && document.fonts.load ? document.fonts.load('800 100px "Syne"').catch(() => {}) : Promise.resolve();
+  pronto.then(() => { ajusta(); if (!reduz) requestAnimationFrame(anda); });
+  addEventListener("resize", ajusta);
+  if (reduz) return;
+  let mx = -1, my = -1, ult = 0; const cur = ls.map(() => ({x: 0, y: 0, z: 0})), voo = [1.15, .8, 1.45, 1, 1.3, .9];
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; ult = performance.now(); } }, {passive: true});
+  const t0 = performance.now();
+  function anda(agora) {
+    requestAnimationFrame(anda);
+    const m = window.palcoM || 0;
+    if (m > .6) { if (nome.style.visibility !== "hidden") nome.style.visibility = "hidden"; return; }
+    nome.style.visibility = "";
+    const t = (agora - t0) / 1000, r = pal.getBoundingClientRect(), cy = r.top + r.height / 2, R = fs * 1.45;
+    let ax = mx, ay = my;
+    if (agora - ult > 2500 || mx < 0) { ax = W * (.5 + .34 * Math.sin(t * .42)); ay = cy + fs * .9 * Math.sin(t * .67 + 1); }
+    const sai = m * m * 2.2;
+    ls.forEach((l, i) => {
+      const dx = ax - (r.left + base[i]), dy = ay - cy, inf = Math.exp(-(dx * dx + dy * dy) / (R * R)), c = cur[i];
+      const ry = Math.max(-1, Math.min(1, dx / (W * .45))) * 24, rx = -Math.max(-1, Math.min(1, dy / (H * .45))) * 20, tz = inf * fs * .3;
+      c.x += (rx - c.x) * .08; c.y += (ry - c.y) * .08; c.z += (tz - c.z) * .08;
+      l.style.transform = `translate3d(${(i - 2.5) * sai * fs * .25}px,${-sai * fs * .2}px,${c.z + sai * 900 * voo[i % 6]}px) rotateX(${c.x}deg) rotateY(${c.y}deg)`;
+    });
+    nome.style.opacity = Math.max(0, 1 - m * 3); if (feixe) feixe.style.opacity = Math.max(0, 1 - m * 2.2);
+  }
+})();
+
 /* ===== Sites: a página desce sozinha no celular; o navegador inclina com o mouse ===== */
 document.querySelectorAll(".nav-web").forEach((f) => {
   const j = f.querySelector(".janela"), mol = f.querySelector(".moldura");
@@ -596,8 +724,42 @@ document.querySelectorAll(".nav-web").forEach((f) => {
   f.addEventListener("pointerleave", () => { mol.style.transform = ""; });
 });
 
-/* ===== Cartas: a luz segue o mouse ===== */
-document.querySelectorAll(".cartas div").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); }));
+/* ===== Topo: o logo escurece quando passa sobre a secção clara ===== */
+(() => {
+  const topo = document.querySelector(".topo"), papel = document.getElementById("diferenca"); if (!papel) return;
+  const ve = () => { const r = papel.getBoundingClientRect(); topo.classList.toggle("claro", r.top < 40 && r.bottom > 40); };
+  addEventListener("scroll", ve, {passive: true}); ve();
+})();
+/* ===== Diferença: arrastar a linha entre o site comum e o da Kinora ===== */
+(() => {
+  const c = document.getElementById("compara"); if (!c) return;
+  const inp = c.querySelector("input"); let mexeu = false;
+  const poe = (v) => { c.style.setProperty("--x", v + "%"); inp.value = v; };
+  inp.addEventListener("input", () => { mexeu = true; poe(+inp.value); });
+  c.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mexeu = true; const r = c.getBoundingClientRect(); poe(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100))); });
+  // ao aparecer, a linha passa sozinha uma vez para mostrar que dá para arrastar
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.gsap) {
+    const o = {v: 50};
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect();
+      gsap.timeline({onUpdate: () => { if (!mexeu) poe(o.v); }}).to(o, {v: 82, duration: 1.1, ease: "power2.inOut", delay: .4}).to(o, {v: 18, duration: 1.4, ease: "power2.inOut"}).to(o, {v: 50, duration: .9, ease: "power2.out"});
+    }, {threshold: .5}).observe(c);
+  }
+})();
+/* ===== Como funciona: a linha vermelha acende passo a passo com a rolagem ===== */
+(() => {
+  const fio = document.querySelector(".passos .fio"), lis = [...document.querySelectorAll("#passosLista li")];
+  if (!fio || !window.ScrollTrigger || matchMedia("(prefers-reduced-motion: reduce)").matches) { lis.forEach((l) => l.classList.add("on")); return; }
+  ScrollTrigger.create({trigger: ".passos", start: "top 65%", end: "bottom 70%", scrub: true,
+    onUpdate: (st) => { fio.style.setProperty("--p", st.progress.toFixed(3)); lis.forEach((l, i) => l.classList.toggle("on", st.progress >= i / lis.length + .02)); }});
+})();
+/* ===== Pedido de prévia: o Instagram vira a mensagem do WhatsApp ===== */
+(() => {
+  const f = document.getElementById("pede"); if (!f) return;
+  f.addEventListener("submit", (e) => { e.preventDefault();
+    const v = f.querySelector("input").value.trim();
+    const txt = "Olá! Vi o site da Kinora e quero uma prévia grátis do meu site." + (v ? " A minha empresa: " + v : "");
+    window.open("https://wa.me/41762443776?text=" + encodeURIComponent(txt), "_blank", "noopener"); });
+})();
 /* ===== KINORA do rodapé: acende onde o mouse passa ===== */
 (() => { const g = document.getElementById("gig"); g.addEventListener("pointermove", (e) => { const r = g.getBoundingClientRect(); g.style.setProperty("--x", e.clientX - r.left + "px"); g.style.setProperty("--y", e.clientY - r.top + "px"); }); g.addEventListener("pointerleave", () => g.style.setProperty("--x", "-999px")); })();
 

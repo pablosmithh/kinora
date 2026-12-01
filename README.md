@@ -2,7 +2,7 @@
 
 Site da Kinora: criação de sites, vídeo publicitário e motion.
 
-- Os trabalhos marcados como **Conceito** são marcas criadas pela Kinora para mostrar uma ideia.
-- Os marcados como **Amostra** são propostas feitas para empresas reais. Não são os sites oficiais delas.
+- Todos os sites mostrados são **modelos**: marcas inventadas pela Kinora para mostrar o que fazemos.
+- Na comparação "antes e depois", os dois sites foram feitos pela Kinora com a mesma marca inventada.
 
 Contato: WhatsApp +41 76 244 37 76
